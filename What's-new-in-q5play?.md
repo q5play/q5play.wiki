@@ -1,5 +1,7 @@
 q5play is currently in the early stages of development and not ready for public use! Although [alpha demos are available](https://q5js.substack.com/p/q5play-alpha0-demos-available).
 
+q5play is the official sequel to [p5play](https://p5play.org).
+
 ## Progress Reports
 
 - [October 2025](https://q5js.substack.com/p/q5play-progress-report)
