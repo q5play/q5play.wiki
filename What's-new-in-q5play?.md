@@ -9,13 +9,22 @@ But q5play isn't ready for public use yet, it's in an experimental, early phase 
 q5play is designed to be...
 
 - more beginner friendly 👋🏻
-- more powerful for game devs 🎮
-- ~10x faster! ⚡️
+- more powerful and ~10x faster! ⚡️
 - a tool for teaching modern JavaScript 🧑‍🏫
 
-p5play was primarily made for high school students. My aim is to expand that audience both ways, to better serve teachers and students at the college and middle school levels, as well as hobbyists and indie game devs.
+p5play was primarily made for high school students (ages 14-18). My aim is to expand that audience both ways, to better serve teachers and students at the college and middle school levels, as well as hobbyists and indie game devs.
 
-Therefore, q5play be different from p5play in five important ways:
+I'm "paving the cow paths": making improvements based on real world usage, feedback from educators, and analysis of student work. 🤝
+
+I believe that kids deserve the best and having more sprites can equal more fun! So I'm excited to see you all explore the new possibilities that q5play unlocks. 🎉
+
+## Paradigm Shifts
+
+q5play will feel very familiar to p5play users, it represents a natural evolution of the API, not a radical overhaul. 🌳
+
+p5play v3 was released just a few years ago, and it's actively enjoyed by hundreds of thousands of students, but its underlying software is over a decade old and becoming outdated. That's why q5play takes advantage of the latest web technologies, in anticipation of its use in the decade to come. 🔮
+
+q5play be different from p5play in five important ways:
 
 - New Graphics Renderer: Canvas2D → WebGPU ✍️
 - New Physics Simulator: Box2D v2 → Box2D v3 🚀
@@ -23,23 +32,17 @@ Therefore, q5play be different from p5play in five important ways:
 - New Sketch Format: Preload & Setup → File-Level 📄
 - New Script Type: Classic Scripting → ES Modules 📦
 
-Ah! Too many changes? Also, isn't it too soon for another big release? 😬
+Ah! Too many changes? 😬 Fear not, I can explain!
 
-p5play v3 was released just a few years ago, and it's actively enjoyed by hundreds of thousands of students, but its underlying software is a decade old and becoming outdated. That's why q5play takes advantage of the latest web technologies, in anticipation of its use in the decade to come. 🔮
+As the name change implies, q5play is built to work with [q5.js](https://q5js.org) for graphics, a modern alternative to p5.js that's optimized for interactive art. q5's WebGPU renderer is so efficient, it can draw up to 32x more shapes per frame than p5.
 
-I'm also "paving the cow paths": making improvements to the API based on real world usage, feedback from educators, and analysis of student work. 🤝
-
-## Paradigm Shifts
-
-As the name change implies, q5play is built to work with [q5.js](https://q5js.org) for graphics, a modern alternative to p5.js that's optimized for interactive art. q5's WebGPU renderer is so efficient, it can draw over a hundred thousand more shapes per frame than p5.
-
-Box2D v3 is a massive upgrade over v2, with better performance, stability, and features. box2d3-wasm is a direct port from C to WebAssembly, making it blazingly fast. It can handle thousands of physics bodies compared to a few hundred.
+Box2D v3 is a massive upgrade over v2, representing 17 years of advancements in physics simulation. It offers better performance, stability, and features. box2d3-wasm is a direct port from C to WebAssembly that can handle ~10x more physics bodies. That means thousands of sprites onscreen at 60fps compared to a few hundred.
 
 Writing sketches in ES modules requires a shift away from the traditional p5.js structure. Although this structure provided a clear separation of concerns, it also caused confusion. Students would often forget they couldn't use p5 functions on the file level, but tediously needed to declare variables there.
 
 q5 eliminates the need for `preload()` and `setup()` functions, enabling users to declare and define variables on the file level. Simply run `await createCanvas()` at the top of a sketch to start using q5play. By default, q5 will still preload assets in parallel, ensuring they're loaded before the draw loop starts. Preload is dead, long live preloading!
 
-Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for those of us who've memorized the powers of two, but not for young students that don't even know about exponents yet. q5 WebGPU uses float color math (0-1) by default, which is easier to deal with. HDR colors also enable brighter and more vibrant visuals. Via some behind the scenes magic, q5 still accepts hex codes.
+Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for those of us who've memorized the powers of two, but not for young students that don't even know about exponents yet. q5 WebGPU uses float color math (0-1) by default, which is easier to deal with. HDR colors also enable brighter and more vibrant visuals. Via some behind the scenes magic, `color` still accepts hex color strings (like "#fff"). Also, `colorMode(RGB, 255)` can be used to switch back to integer color values if desired.
 
 ## Progress Reports
 
@@ -48,17 +51,19 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 ## New Features
 
-`sprite.colliders` and `sprite.sensors` are arrays that store the colliders and overlap sensors associated with a sprite. You can edit their properties individually, in addition to existing getter/setters like `sprite.friction`, which edit all colliders at once.
+`sprite.colliders` and `sprite.sensors` are arrays that store the colliders and overlap sensors associated with a sprite. You can edit their properties individually, in addition to getter/setters like `sprite.friction`, which edit all colliders at once.
 
-`sprite.surfaceSpeed` property is the speed at which the surface of a sprite moves, affecting any other sprites that are in contact with it (like a conveyor belt).
+`sprite.surfaceSpeed` is the speed at which the surface of a sprite moves, affecting any other sprites that are in contact with it (like a conveyor belt).
 
-`sprite.rollingResistance` property simulates friction that slows down a rolling object over time, like a soccer ball rolling to a stop on high grass.
+`sprite.rollingResistance` simulates friction that slows down a rolling object over time, like a soccer ball rolling to a stop on high grass.
 
 ## Changes
 
 `new Canvas()` removed, use `await createCanvas()` instead. "await" rhymes with "create", making it easy to remember!
 
-`update()` is a user defined function (like `draw()`) that q5play runs before updating the physics simulation. This is useful for handling user input, since doing so in `draw()` would lead to one frame of input lag. `draw()` is now run after the physics update.
+`update()` is a user defined function (like `draw()`) that q5play runs before updating the physics simulation. This is useful for handling user input, since doing so in `draw()` would lead to one frame of input lag.
+
+`draw()` is now run after the physics simulation update.
 
 `sprite.physics` can't be set to "none", in favor of more granular control. If you want to temporarily disable physics for a sprite, set `sprite.physicsEnabled = false`. To temporarily disable collision run `sprite.passes(allSprites)`. If you want to delete a sprite's default collider run `sprite.deleteColliders()`.
 
@@ -80,13 +85,13 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `sprite.offset` was removed since it was rarely used and caused confusion with `sprite.ani.offset` and `sprite.img.offset`, which visually offsets imagery relative to the sprite's position. To achieve a similar effect, you can remove a sprite's default collider and use `sprite.addCollider()` with offset parameters. In a future release, changing collider and sensor positions relative to their physics body might be possible.
 
-`sprite.move`, `sprite.moveTo`, `sprite.moveTowards`, `sprite.rotate`, `sprite.rotateTo`, `sprite.rotateTowards` functions have been removed. They will be reimagined to be more robust in regards to physics.
+`sprite.move`, `sprite.moveTo`, `sprite.moveTowards`, `sprite.rotate`, `sprite.rotateTo`, `sprite.rotateTowards` functions have been removed. They will be implemented differently to be more robust in regards to physics or replaced by alternative methods.
 
 `sprite.tileSize` removed in favor of explicit controls for everything that went into that effect: `world.meterSize`, `q5play.snapToGrid`, and `q5play.gridSize`
 
 ## Planned Features
 
-`sprite.passes(other)` will be a new contact relationship that's similar to `sprite.overlaps(other)`, but it doesn't create or use sensors to check overlaps, instead it simply enables sprites to pass through each other without any collision response.
+`sprite.passes(other)` will be a new contact relationship that's similar to `sprite.overlaps(other)`, but it won't create or use sensors to check overlaps, instead it'll simply enables sprites to pass through each other without any collision response.
 
 `sprite.draggable` property will allow users to click and drag sprites with the mouse. It'll use a `GrabberJoint` behind the scenes for robust physics interaction.
 
