@@ -8,7 +8,7 @@ But q5play isn't ready for public use yet, it's in an experimental, early phase 
 
 q5play is designed to be...
 
-- more beginner friendly 👋🏻
+- more beginner friendly 👋
 - more powerful and ~10x faster! ⚡️
 - a tool for teaching modern JavaScript 🧑‍🏫
 
