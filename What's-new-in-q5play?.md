@@ -1,8 +1,10 @@
-q5play is the official sequel to [p5play](https://p5play.org)! 😄
+q5play is the official sequel to [p5play](https://p5play.org)! 🥳
 
-It's in the early stages of development and not ready for public use, although [alpha demos are available](https://q5js.substack.com/p/q5play-alpha0-demos-available).
+Check out the alpha version [demos](https://q5js.substack.com/p/q5play-alpha0-demos-available) to see it in action. 🤩
 
-## Paradigm Shifts
+But q5play isn't ready for public use yet, it's in an experimental, early phase of development. Stay tuned! 😯
+
+## Design Goals
 
 q5play is designed to be...
 
@@ -11,25 +13,33 @@ q5play is designed to be...
 - ~10x faster! ⚡️
 - a tool for teaching modern JavaScript 🧑‍🏫
 
-Therefore, it'll be different from p5play in five important ways:
+p5play was primarily made for high school students. My aim is to expand that audience both ways, to better serve teachers and students at the college and middle school levels, as well as hobbyists and indie game devs.
+
+Therefore, q5play be different from p5play in five important ways:
 
 - New Graphics Renderer: Canvas2D → WebGPU ✍️
 - New Physics Simulator: Box2D v2 → Box2D v3 🚀
-- New Color Mode: Integer (0-255) RGB → Float (0-1) HDR RGB 🌈
+- New Color Mode: Integer (0-255) sRGB → Float (0-1) HDR RGB 🌈
 - New Sketch Format: Preload & Setup → File-Level 📄
 - New Script Type: Classic Scripting → ES Modules 📦
 
-Ah! Too many changes? Fear not, I can explain!
+Ah! Too many changes? Also, isn't it too soon for another big release? 😬
 
-p5play has been enjoyed by hundreds of thousands of students over the past decade. However, its underlying software is now a decade old and is becoming outdated. That's why q5play is being developed at the current cutting edge, in antcipation of the decade to come.
+p5play v3 was released just a few years ago, and it's actively enjoyed by hundreds of thousands of students, but its underlying software is a decade old and becoming outdated. That's why q5play takes advantage of the latest web technologies, in anticipation of its use in the decade to come. 🔮
 
-As the name change implies, q5play is built to work with [q5.js](https://q5js.org) for graphics, a modern alternative to p5.js that's optimized for interactive art.
+I've also taken the time to carefully consider feedback from educators and analyze student work, to "pave the cow paths", making improvements based on real world usage. 🤝
 
-Box2D v3 for physics is a massive upgrade. box2d3-wasm is a direct port from C to WebAssembly, which is ~10x faster than planck.js.
+## Paradigm Shifts
 
-Writing sketches in ES modules requires a shift away from the traditional p5.js structure. q5 eliminates the need for `preload()` and `setup()` functions, enabling users to declare and define everything on the file level.
+As the name change implies, q5play is built to work with [q5.js](https://q5js.org) for graphics, a modern alternative to p5.js that's optimized for interactive art. q5's WebGPU renderer is so efficient, it can draw over a hundred thousand more shapes per frame than p5.
 
-Simply run `await createCanvas()` at the top of your sketch to start using q5play. By default, when you run functions like `loadImage()` and `sprite.addAni()` on the file level, q5 will preload the assets in parallel, ensuring they are loaded before the draw loop starts. Preload is dead, long live preloading!
+Box2D v3 is a massive upgrade over v2, with better performance, stability, and features. box2d3-wasm is a direct port from C to WebAssembly, making it blazingly fast. It can handle thousands of physics bodies compared to a few hundred.
+
+Writing sketches in ES modules requires a shift away from the traditional p5.js structure. Although this structure provided a clear separation of concerns, it also caused confusion. Students would often forget they couldn't use p5 functions on the file level, but tediously needed to declare variables there.
+
+q5 eliminates the need for `preload()` and `setup()` functions, enabling users to declare and define variables on the file level. Simply run `await createCanvas()` at the top of a sketch to start using q5play. By default, q5 will still preload assets in parallel, ensuring they're loaded before the draw loop starts. Preload is dead, long live preloading!
+
+Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for those of us who've memorized the powers of two, but not for young students that don't even know about exponents yet. q5 WebGPU uses float color math (0-1) by default, which is easier to deal with. HDR colors also enable brighter and more vibrant visuals. Via some behind the scenes magic, q5 still accepts hex codes.
 
 ## Progress Reports
 
@@ -38,15 +48,15 @@ Simply run `await createCanvas()` at the top of your sketch to start using q5pla
 
 ## New Features
 
-`sprite.colliders` and `sprite.sensors` are arrays that store the colliders and overlap sensors associated with a sprite. You can edit their properties individually, in addition to existing getter/setters like `sprite.friction` which edit all colliders at once.
+`sprite.colliders` and `sprite.sensors` are arrays that store the colliders and overlap sensors associated with a sprite. You can edit their properties individually, in addition to existing getter/setters like `sprite.friction`, which edit all colliders at once.
 
 `sprite.surfaceSpeed` property is the speed at which the surface of a sprite moves, affecting any other sprites that are in contact with it (like a conveyor belt).
 
 `sprite.rollingResistance` property simulates friction that slows down a rolling object over time, like a soccer ball rolling to a stop on high grass.
 
-## Migration from p5play
+## Changes
 
-`new Canvas()` removed, use `await createCanvas()` instead.
+`new Canvas()` removed, use `await createCanvas()` instead. "await" rhymes with "create", making it easy to remember!
 
 `update()` is a user defined function (like `draw()`) that q5play runs before updating the physics simulation. This is useful for handling user input, since doing so in `draw()` would lead to one frame of input lag. `draw()` is now run after the physics update.
 
@@ -68,7 +78,7 @@ Simply run `await createCanvas()` at the top of your sketch to start using q5pla
 
 `sprite.fixedCenterOfMass` property added, which is true by default. It prevents the center of mass from being recalculated (moved) when adding or removing colliders or sensors. Set it to false to allow dynamic center of mass recalculation.
 
-`sprite.offset` was removed since it was rarely used and caused confusion with `sprite.ani.offset` and `sprite.img.offset`, which visually offsets imagery relative to the sprite's position. To achieve a similar effect, you can remove a sprite's default collider and use `sprite.addCollider()` with offset parameters. If you just want to change the sprite's center of mass, set `sprite.centerOfMass`.
+`sprite.offset` was removed since it was rarely used and caused confusion with `sprite.ani.offset` and `sprite.img.offset`, which visually offsets imagery relative to the sprite's position. To achieve a similar effect, you can remove a sprite's default collider and use `sprite.addCollider()` with offset parameters. In a future release, changing collider and sensor positions relative to their physics body might be possible.
 
 `sprite.move`, `sprite.moveTo`, `sprite.moveTowards`, `sprite.rotate`, `sprite.rotateTo`, `sprite.rotateTowards` functions have been removed. They will be reimagined to be more robust in regards to physics.
 
@@ -84,7 +94,7 @@ Simply run `await createCanvas()` at the top of your sketch to start using q5pla
 
 `sprite.overlaps(other)` could only creates default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This could be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
 
-`q5play.background` could be set to a color, enabling the creation of simple sketches without user defined `update()` and `draw()` functions. q5play would automatically do the background and draw sprites. You could say, "Look ma, no function declarations!". Great for beginners, prototyping, and shorter examples.
+`q5play.background` could be set to a color, enabling the creation of simple sketches without user defined `update()` and `draw()` functions. q5play would automatically draw the background and sprites. You could say, "Look ma, no function declarations!". Great for beginners and shortening examples.
 
 `sprite.colliders` and `sprite.sensors` could draw separate imagery.
 
