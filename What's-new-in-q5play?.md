@@ -27,7 +27,7 @@ Ah! Too many changes? Also, isn't it too soon for another big release? 😬
 
 p5play v3 was released just a few years ago, and it's actively enjoyed by hundreds of thousands of students, but its underlying software is a decade old and becoming outdated. That's why q5play takes advantage of the latest web technologies, in anticipation of its use in the decade to come. 🔮
 
-I've also taken the time to carefully consider feedback from educators and analyze student work, to "pave the cow paths", making improvements based on real world usage. 🤝
+I'm also "paving the cow paths": making improvements to the API based on real world usage, feedback from educators, and analysis of student work. 🤝
 
 ## Paradigm Shifts
 
