@@ -101,6 +101,4 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `q5play.background` could be set to a color, enabling the creation of simple sketches without user defined `update()` and `draw()` functions. q5play would automatically draw the background and sprites. You could say, "Look ma, no function declarations!". Great for beginners and shortening examples.
 
-`sprite.colliders` and `sprite.sensors` could draw separate imagery.
-
 `q5play.anis` could be a new global object that stores all loaded animations. Use `q5play.anis[name]` to retrieve an animation by name.
