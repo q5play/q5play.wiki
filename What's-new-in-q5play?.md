@@ -83,8 +83,6 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `sprite.fixedCenterOfMass` property added, which is true by default. It prevents the center of mass from being recalculated (moved) when adding or removing colliders or sensors. Set it to false to allow dynamic center of mass recalculation.
 
-`sprite.offset` was removed since it was rarely used and caused confusion with `sprite.ani.offset` and `sprite.img.offset`, which visually offsets imagery relative to the sprite's position. To achieve a similar effect, you can remove a sprite's default collider and use `sprite.addCollider()` with offset parameters. In a future release, changing collider and sensor positions relative to their physics body might be possible.
-
 `sprite.move`, `sprite.moveTo`, `sprite.moveTowards`, `sprite.rotate`, `sprite.rotateTo`, `sprite.rotateTowards` functions have been removed. They will be implemented differently to be more robust in regards to physics or replaced by alternative methods.
 
 `sprite.tileSize` removed in favor of explicit controls for everything that went into that effect: `world.meterSize`, `q5play.snapToGrid`, and `q5play.gridSize`
