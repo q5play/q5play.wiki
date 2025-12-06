@@ -22,7 +22,7 @@ I believe that kids deserve the best and having more sprites can equal more fun!
 
 q5play will feel very familiar to p5play users, it represents a natural evolution of the API, not a radical overhaul. 🌳
 
-p5play v3 was released just a few years ago, and it's actively enjoyed by hundreds of thousands of students, but its underlying software is over a decade old and becoming outdated. That's why q5play takes advantage of the latest web technologies, in anticipation of its use in the decade to come. 🔮
+p5play v3 was released just a few years ago, and it's actively enjoyed by ~70,000 students, but its dependencies, p5.js v1 and planck, are over a decade old and becoming outdated. That's why q5play takes advantage of the latest web technologies, in anticipation of its use in the decade to come. 🔮
 
 q5play be different from p5play in five important ways:
 
@@ -62,8 +62,6 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `sprite.centerOfMass` changes the center of mass, which is also the point the sprite rotates around.
 
-`group.scale` now works with uniform values (ex. `group.scale = 2`)
-
 ## Changes
 
 `new Canvas()` removed, use `await createCanvas()` instead. "await" rhymes with "create", making it easy to remember!
@@ -98,13 +96,17 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `sprite.draggable` property will allow users to click and drag sprites with the mouse. It'll use a `GrabberJoint` behind the scenes for robust physics interaction.
 
-`Tiles` will be replaced by `new Group.fromTiles(...)`. It'll be a new static method that creates a group of sprites based on a 2D array of tile indices. The fact that `new Tiles(...)` returned a `Group` instead of a `Tiles` instance, was inconsistent with OOP best practices.
+`Tiles` will be replaced by `new Group.fromTiles(...)`. It'll be a new static method that creates a group of sprites based on a 2D array of tile indices. The fact that in p5play, `new Tiles(...)` returned a `Group` instead of a `Tiles` instance, was inconsistent with OOP best practices.
+
+`group.scale` now works with uniform values (ex. `group.scale = 2`)
+
+`addAni` and `addAnis` return a Promise that enable users to wait for animations to load.
 
 ## Ideas
 
 `Visuals.fromTiles(...)` could be a new static method that creates a collection of `Visual` instances based on a 2D array of tile indices. Useful for creating visually dynamic tile maps of animations or images that don't need physics.
 
-`group.physics` could be set to "none" to prevent a sprite from having a physics body (permanently?). Sprites without physics must have an image or animation to be displayed.
+`group.visualsOnly` could be set to true to prevent sprites from having a physics body on creation. Sprites without physics must have an image or animation to be displayed.
 
 `sprite.overlaps(other)` could only creates default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This would be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
 
