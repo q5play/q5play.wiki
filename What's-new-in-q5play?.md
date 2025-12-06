@@ -46,16 +46,23 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 ## Progress Reports
 
+- [Novemember 2025](https://q5js.substack.com/p/q5play-progress-report-november-2025)
 - [October 2025](https://q5js.substack.com/p/q5play-progress-report)
 - [January 2025](https://q5js.substack.com/p/my-plans-for-q5play)
 
 ## New Features
 
-`sprite.colliders` and `sprite.sensors` are arrays that store the colliders and overlap sensors associated with a sprite. You can edit their properties individually, in addition to getter/setters like `sprite.friction`, which edit all colliders at once.
+`sprite.colliders` and `sprite.sensors` are arrays that store the colliders and overlap sensors associated with a sprite. You can edit their properties individually, in addition to setting them on the sprite (ex. `sprite.friction = 5`), which edits all the sprite's colliders at once.
 
 `sprite.surfaceSpeed` is the speed at which the surface of a sprite moves, affecting any other sprites that are in contact with it (like a conveyor belt).
 
 `sprite.rollingResistance` simulates friction that slows down a rolling object over time, like a soccer ball rolling to a stop on high grass.
+
+`sprite.pos`/`sprite.postion`, `sprite.vel`/`sprite.velocity`, and other 2D-vector props can now be set using an array with two elements `[x, y]` (preferred), in addition to an object with `x` and `y` properties.
+
+`sprite.centerOfMass` changes the center of mass, which is also the point the sprite rotates around.
+
+`group.scale` now works with uniform values (ex. `group.scale = 2`)
 
 ## Changes
 
@@ -65,19 +72,15 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `draw()` is now run after the physics simulation update.
 
-`sprite.physics` can't be set to "none", in favor of more granular control. If you want to temporarily disable physics for a sprite, set `sprite.physicsEnabled = false`. To temporarily disable collision run `sprite.passes(allSprites)`. If you want to delete a sprite's default collider run `sprite.deleteColliders()`.
+`loadAni` removed. Add an animation to a `Sprite` or `Group` instance.
 
-`Visual` is a new class that `Sprite` extends. Create a `Visual` object if you don't need any of the physics inherent to a sprite and just want to display an animation or image that q5play will auto-draw, affected by camera movement.
+`ani.draw` removed. Use the `animation` function for standalone playback instead.
 
-`ani.draw` was removed. Use `animation` for standalone playback instead or add the animation to a `Sprite` or `Visual` instance.
-
-`ani.rotation` removed. `ani.offset` and `ani.scale` will only be applied if the ani is displayed by a `Sprite` or `Visual`. The `animation` function for displaying `Ani` objects, does not apply any transformations, making it more like the `image` function.
+`ani.rotation` removed. `ani.offset` and `ani.scale` will only be applied if the ani is displayed by a `Sprite`. The `animation` function for displaying `Ani` objects, does not apply any transformations, making it more like the `image` function.
 
 `addAni(spriteSheetUrl: string, frames: number, atlas?: object)` is the new overload signature for loading simple sprite sheet animations. If the size of the sprite is defined elsewhere and matches the size of the frames (common use case), then the `atlas` parameter becomes optional.
 
 `addAni(imageUrl: string, frames: string)` is the new overload signature for loading image sequence animations. Note that the `frames` parameter must now be a string instead of a number.
-
-`sprite.pos`/`sprite.postion`, `sprite.vel`/`sprite.velocity`, and other 2D-vector props can now be set using an array with two elements `[x, y]` (preferred), in addition to an object with `x` and `y` properties (slower).
 
 `sprite.resetCenterOfMass()` removed in favor of setting `sprite.centerOfMass = [0, 0]`.
 
@@ -95,7 +98,9 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 ## Ideas
 
-`sprite.overlaps(other)` could only creates default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This could be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
+`sprite.physics = "none"` is permanent. To temporarily disable physics for a sprite, set `sprite.physicsEnabled = false`. To temporarily disable collisions run `sprite.passes(allSprites)`. If you want to delete a sprite's collider(s) run `sprite.deleteColliders()`.
+
+`sprite.overlaps(other)` could only creates default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This would be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
 
 `q5play.background` could be set to a color, enabling the creation of simple sketches without user defined `update()` and `draw()` functions. q5play would automatically draw the background and sprites. You could say, "Look ma, no function declarations!". Great for beginners and shortening examples.
 
