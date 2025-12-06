@@ -72,6 +72,10 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `draw()` is now run after the physics simulation update.
 
+`sprite.passes(other)` is a new contact relationship that's similar to `sprite.overlaps(other)`, but it doesn't create or use sensors to check overlaps, instead it'll simply enables sprites to pass through each other without generating collision or overlap events, for better performance.
+
+`sprite.physics` can't be set to "none", in favor of more granular control. To temporarily disable physics for a sprite, set `sprite.physicsEnabled = false`. To temporarily disable collisions with all sprites run `sprite.passes(allSprites)`. If you want to delete a sprite's collider(s) run `sprite.deleteColliders()`.
+
 `loadAni` removed. Add an animation to a `Sprite` or `Group` instance.
 
 `ani.draw` removed. Use the `animation` function for standalone playback instead.
@@ -92,13 +96,15 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 ## Planned Features
 
-`sprite.passes(other)` will be a new contact relationship that's similar to `sprite.overlaps(other)`, but it won't create or use sensors to check overlaps, instead it'll simply enables sprites to pass through each other without any collision response.
-
 `sprite.draggable` property will allow users to click and drag sprites with the mouse. It'll use a `GrabberJoint` behind the scenes for robust physics interaction.
+
+`Tiles` will be replaced by `new Group.fromTiles(...)`. It'll be a new static method that creates a group of sprites based on a 2D array of tile indices. The fact that `new Tiles(...)` returned a `Group` instead of a `Tiles` instance, was inconsistent with OOP best practices.
 
 ## Ideas
 
-`sprite.physics = "none"` is permanent. To temporarily disable physics for a sprite, set `sprite.physicsEnabled = false`. To temporarily disable collisions run `sprite.passes(allSprites)`. If you want to delete a sprite's collider(s) run `sprite.deleteColliders()`.
+`Visuals.fromTiles(...)` could be a new static method that creates a collection of `Visual` instances based on a 2D array of tile indices. Useful for creating visually dynamic tile maps of animations or images that don't need physics.
+
+`group.physics` could be set to "none" to prevent a sprite from having a physics body (permanently?). Sprites without physics must have an image or animation to be displayed.
 
 `sprite.overlaps(other)` could only creates default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This would be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
 
