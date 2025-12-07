@@ -46,7 +46,7 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 ## Progress Reports
 
-- [Novemember 2025](https://q5js.substack.com/p/q5play-progress-report-november-2025)
+- [November 2025](https://q5js.substack.com/p/q5play-progress-report-november-2025)
 - [October 2025](https://q5js.substack.com/p/q5play-progress-report)
 - [January 2025](https://q5js.substack.com/p/my-plans-for-q5play)
 
@@ -61,6 +61,8 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 `sprite.pos`/`sprite.postion`, `sprite.vel`/`sprite.velocity`, and other 2D-vector props can now be set using an array with two elements `[x, y]` (preferred), in addition to an object with `x` and `y` properties.
 
 `sprite.centerOfMass` changes the center of mass, which is also the point the sprite rotates around.
+
+`world.explodeAt()` applies an explosion at a given point in the physics simulation.
 
 ## Changes
 
@@ -84,6 +86,8 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `addAni(imageUrl: string, frames: string)` is the new overload signature for loading image sequence animations. Note that the `frames` parameter must now be a string instead of a number.
 
+`addAni` and `addAnis` return a Promise that enable users to wait for animations to load.
+
 `sprite.resetCenterOfMass()` removed in favor of setting `sprite.centerOfMass = [0, 0]`.
 
 `sprite.fixedCenterOfMass` property added, which is true by default. It prevents the center of mass from being recalculated (moved) when adding or removing colliders or sensors. Set it to false to allow dynamic center of mass recalculation.
@@ -98,15 +102,11 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `Tiles` will be replaced by `new Group.fromTiles(...)`. It'll be a new static method that creates a group of sprites based on a 2D array of tile indices. The fact that in p5play, `new Tiles(...)` returned a `Group` instead of a `Tiles` instance, was inconsistent with OOP best practices.
 
-`group.scale` now works with uniform values (ex. `group.scale = 2`)
-
-`addAni` and `addAnis` return a Promise that enable users to wait for animations to load.
-
 ## Ideas
 
 `Visuals.fromTiles(...)` could be a new static method that creates a collection of `Visual` instances based on a 2D array of tile indices. Useful for creating visually dynamic tile maps of animations or images that don't need physics.
 
-`group.visualsOnly` could be set to true to prevent sprites from having a physics body on creation. Sprites without physics must have an image or animation to be displayed.
+`group.visualOnly` could be set to true to prevent new group sprites from having a physics body, permanently. Sprites without physics must have an image or animation to be displayed. This would be a flag that only affects sprites created after it is set, not a trait propagated to existing sprites.
 
 `sprite.overlaps(other)` could only creates default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This would be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
 
