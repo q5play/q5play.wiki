@@ -100,7 +100,7 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `sprite.draggable` property will allow users to click and drag sprites with the mouse. It'll use a `GrabberJoint` behind the scenes for robust physics interaction.
 
-`Tiles` will be replaced by `new Group.fromTiles(...)`. It'll be a new static method that creates a group of sprites based on a 2D array of tile indices. The fact that in p5play, `new Tiles(...)` returned a `Group` instead of a `Tiles` instance, was inconsistent with OOP best practices.
+`Tiles` will be replaced by `new Group.fromTiles(...)`. It'll be a new static method that creates a group of sprites based on a 2D array of tile indices. The `new Tiles(...)` constructor returning a `Group` instead of a `Tiles` instance, was inconsistent with OOP best practices.
 
 ## Ideas
 
