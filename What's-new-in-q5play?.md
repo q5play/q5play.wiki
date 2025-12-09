@@ -1,6 +1,6 @@
 q5play is the official sequel to [p5play](https://p5play.org)! 🥳
 
-Check out the alpha version [demos](https://q5js.substack.com/p/q5play-alpha0-demos-available) to see it in action. 🤩
+Check out the alpha version [demos](https://openprocessing.org/curation/89325) to see it in action. 🤩
 
 But q5play isn't ready for public use yet, it's in an experimental, early phase of development. Stay tuned! 😯
 
@@ -16,7 +16,7 @@ p5play was primarily made for high school students (ages 14-18). My aim is to ex
 
 I'm "paving the cow paths": making improvements based on real world usage, feedback from educators, and analysis of student work. 🤝
 
-I believe that kids deserve the best and having more sprites can equal more fun! So I'm excited to see you all explore the new possibilities that q5play unlocks. 🎉
+Kids deserve the best and having more sprites can equal more fun! So I'm excited to see you all explore the new possibilities that q5play unlocks. 🎉
 
 ## Paradigm Shifts
 
@@ -52,6 +52,10 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 ## New Features
 
+`world.explodeAt()` applies an explosion at a given point in the physics simulation.
+
+New physics collider and overlap sensor shapes: rounded rectangles, capsules, and more.
+
 `sprite.colliders` and `sprite.sensors` are arrays that store the colliders and overlap sensors associated with a sprite. You can edit their properties individually, in addition to setting them on the sprite (ex. `sprite.friction = 5`), which edits all the sprite's colliders at once.
 
 `sprite.surfaceSpeed` is the speed at which the surface of a sprite moves, affecting any other sprites that are in contact with it (like a conveyor belt).
@@ -60,9 +64,13 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `sprite.pos`/`sprite.postion`, `sprite.vel`/`sprite.velocity`, and other 2D-vector props can now be set using an array with two elements `[x, y]` (preferred), in addition to an object with `x` and `y` properties.
 
+`group.visualOnly` can be set to true to prevent new group sprites from having a physics body, permanently. Sprites without physics must have an image or animation to be displayed. Only sprites created after setting this flag will be affected, its not a trait propagated to existing sprites.
+
 `sprite.centerOfMass` changes the center of mass, which is also the point the sprite rotates around.
 
-`world.explodeAt()` applies an explosion at a given point in the physics simulation.
+`sprite.fixedCenterOfMass` property added, which is true by default. It prevents the center of mass from being recalculated (moved) when adding or removing colliders or sensors. Set it to false to allow dynamic center of mass recalculation.
+
+`addAni(spriteSheetUrl: string, frames: number, frameSize?: string)` provides a simpler way to add a sprite sheet animation to a Sprite or Group. If the image solely consists of one row of frames, as is common, the size of the frames will be calculated based on the frame count. For single animation spritesheets with multiple rows, frame size can be specified as a string like this: "16x16".
 
 ## Changes
 
@@ -74,42 +82,55 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 `sprite.passes(other)` is a new contact relationship that's similar to `sprite.overlaps(other)`, but it doesn't create or use sensors to check overlaps, instead it'll simply enables sprites to pass through each other without generating collision or overlap events, for better performance.
 
-`sprite.physics` can't be set to "none", in favor of more granular control. To temporarily disable physics for a sprite, set `sprite.physicsEnabled = false`. To temporarily disable collisions with all sprites run `sprite.passes(allSprites)`. If you want to delete a sprite's collider(s) run `sprite.deleteColliders()`.
+`sprite.collider` replaced by `sprite.physics`/`sprite.physicsType`, which is a more accurate name because this setting affects sprite's entire physics body, not just its collider. Valid values are: "dynamic", "static", and "kinematic". The default is "dynamic".
 
-`loadAni` removed. Add an animation to a `Sprite` or `Group` instance.
+`sprite.physics` can't be set to "none", in favor of more granular control. To temporarily disable physics for a sprite, set `sprite.physicsEnabled = false`. To temporarily disable collisions with all sprites run `sprite.passes(allSprites)`. If you want to delete a sprite's collider(s) run `sprite.deleteColliders()`. If you want to create a sprite that will never have a physics body, set `group.visualOnly = true` before creating the sprite.
+
+`loadAni` removed. Add an animation to a `Sprite` or `Group` instance instead.
 
 `ani.draw` removed. Use the `animation` function for standalone playback instead.
 
-`ani.rotation` removed. `ani.offset` and `ani.scale` will only be applied if the ani is displayed by a `Sprite`. The `animation` function for displaying `Ani` objects, does not apply any transformations, making it more like the `image` function.
+`ani.rotation` removed. Either set `sprite.rotation` to rotate a sprite with an animation or define `sprite.draw` to customize how an animation is drawn.
 
-`addAni(spriteSheetUrl: string, frames: number, atlas?: object)` is the new overload signature for loading simple sprite sheet animations. If the size of the sprite is defined elsewhere and matches the size of the frames (common use case), then the `atlas` parameter becomes optional.
-
-`addAni(imageUrl: string, frames: string)` is the new overload signature for loading image sequence animations. Note that the `frames` parameter must now be a string instead of a number.
+`ani.offset` and `ani.scale` will only be applied if the ani is displayed by a `Sprite`. The `animation` function for displaying `Ani` objects, does not apply any transformations, making it more like the `image` function.
 
 `addAni` and `addAnis` return a Promise that enable users to wait for animations to load.
 
+`Tiles` replaced by `group.addTiles(...)`, which creates and adds sprites to a group based on a string or 2D array of strings with tile indices. This enables more than one layer of tiles to be added to a group and more efficient reuse of existing groups.
+
 `sprite.resetCenterOfMass()` removed in favor of setting `sprite.centerOfMass = [0, 0]`.
 
-`sprite.fixedCenterOfMass` property added, which is true by default. It prevents the center of mass from being recalculated (moved) when adding or removing colliders or sensors. Set it to false to allow dynamic center of mass recalculation.
+`addAni(imageUrl: string, frames: string)` is the new way to load image sequence animations. Note that the `frames` parameter is a string, instead of a number. For example `player.addAni('walk001.png', '005')` would load five images: "walk001.png" through
+"walk005.png".
+
+`addAnis(spriteSheetUrl?: string, frameSize?: string, atlases: object)` is a new convenience method for adding multiple animations from a single sprite sheet. The `frameSize` parameter can define the size of each frame in the sprite sheet. The `anis` parameter is an object that defines multiple animations, where each key is the animation name and each value is an object with properties like `row` and `frames`.
 
 `sprite.move`, `sprite.moveTo`, `sprite.moveTowards`, `sprite.rotate`, `sprite.rotateTo`, `sprite.rotateTowards` functions have been removed. They will be implemented differently to be more robust in regards to physics or replaced by alternative methods.
 
 `sprite.tileSize` removed in favor of explicit controls for everything that went into that effect: `world.meterSize`, `q5play.snapToGrid`, and `q5play.gridSize`
 
+`group.remove()` replaced with explicit `group.delete()`, to avoid confusion between removing a sprite from a group vs deleting a sprite or a group entirely. Similarly named functions were also changed.
+
 ## Planned Features
 
 `sprite.draggable` property will allow users to click and drag sprites with the mouse. It'll use a `GrabberJoint` behind the scenes for robust physics interaction.
 
-`Tiles` will be replaced by `new Group.fromTiles(...)`. It'll be a new static method that creates a group of sprites based on a 2D array of tile indices. The `new Tiles(...)` constructor returning a `Group` instead of a `Tiles` instance, was inconsistent with OOP best practices.
-
 ## Ideas
 
-`Visuals.fromTiles(...)` could be a new static method that creates a collection of `Visual` instances based on a 2D array of tile indices. Useful for creating visually dynamic tile maps of animations or images that don't need physics.
+`Visual` class could be a simple class for displaying images and animations without individual transforms, like scaling and rotation, which is the bottleneck for Sprite drawing performance. It could be used for backgrounds, tile maps, and parallax layers that don't require physics interaction.
 
-`group.visualOnly` could be set to true to prevent new group sprites from having a physics body, permanently. Sprites without physics must have an image or animation to be displayed. This would be a flag that only affects sprites created after it is set, not a trait propagated to existing sprites.
+`Visuals` class could be a collection of `Visual` instances.
+
+`Visuals.fromTiles(...)` could be a new static method that creates a collection of `Visual` instances based on a 2D array of tile indices.
 
 `sprite.overlaps(other)` could only creates default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This would be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
 
 `q5play.background` could be set to a color, enabling the creation of simple sketches without user defined `update()` and `draw()` functions. q5play would automatically draw the background and sprites. You could say, "Look ma, no function declarations!". Great for beginners and shortening examples.
 
 `q5play.anis` could be a new global object that stores all loaded animations. Use `q5play.anis[name]` to retrieve an animation by name.
+
+## Performance Testing
+
+For best results, use a Chromium based browser such as Google Chrome. Safari and Firefox perform significantly worse.
+
+On my MacBook Air 2020 (Apple M1), q5play can handle up to 5,000 physics-enabled sprites or 20,000 visual-only sprites at 60fps.
