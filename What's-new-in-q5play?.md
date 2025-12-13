@@ -118,7 +118,7 @@ New physics collider and overlap sensor shapes: rounded rectangles, capsules, an
 
 `sprite.remove()` replaced with explicit `sprite.delete()`, to avoid confusion between removing a sprite from a group vs deleting a sprite or a group entirely. Similarly named functions were also changed. `group.remove(sprite)` is a convenience wrapper for `group.splice(sprite, 1)` and `group.delete()` deletes the entire group and all its sprites.
 
-`sprite.move`, `sprite.moveTo`, `sprite.moveTowards`, `sprite.rotate`, `sprite.rotateTo`, `sprite.rotateTowards` functions have been removed. They might be implemented differently to be more robust in regards to physics or remain absent in favor of alternative methods.
+`sprite.move`, `sprite.moveTo`, `sprite.rotate`, and `sprite.rotateTo` functions have been removed. They might be implemented differently to be more robust in regards to physics or remain absent in favor of alternative methods.
 
 ## Planned Features
 
