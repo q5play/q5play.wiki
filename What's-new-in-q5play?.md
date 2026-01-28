@@ -40,7 +40,7 @@ Box2D v3 is a massive upgrade over v2, representing 17 years of advancements in 
 
 Writing sketches in ES modules requires a shift away from the traditional p5.js structure. Although this structure provided a clear separation of concerns, it also caused confusion. Students would often forget they couldn't use p5 functions on the file level, but tediously needed to declare variables there.
 
-q5 eliminates the need for `preload()` and `setup()` functions, enabling users to declare and define variables on the file level. Simply run `await createCanvas()` at the top of a sketch to start using q5play. By default, q5 will still preload assets in parallel, ensuring they're loaded before the draw loop starts. Preload is dead, long live preloading!
+q5 eliminates the need for `preload()` and `setup()` functions, enabling users to declare and define variables on the file level. Simply run `await Canvas()` at the top of a sketch to start using q5play. By default, q5 will still preload assets in parallel, ensuring they're loaded before the draw loop starts. Preload is dead, long live preloading!
 
 Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for those of us who've memorized the powers of two, but not for young students that don't even know about exponents yet. q5 WebGPU uses float color math (0-1) by default, which is easier to deal with. HDR colors also enable brighter and more vibrant visuals. Via some behind the scenes magic, `color` still accepts hex color strings (like "#fff"). Also, `colorMode(RGB, 255)` can be used to switch back to integer color values if desired.
 
@@ -52,13 +52,15 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 ## New Features
 
+New physics collider and overlap sensor shapes: rounded rectangles, capsules, and more.
+
 `world.explodeAt()` applies an explosion at a given point in the physics simulation.
 
-New physics collider and overlap sensor shapes: rounded rectangles, capsules, and more.
+Simple file-level sketches can run without user defined `update()` and `draw()` functions, only if they don't load anything. You can say, "Look ma, no function declarations!". It's great for making smaller examples.
 
 `sprite.colliders` and `sprite.sensors` are arrays that store the colliders and overlap sensors associated with a sprite. You can edit their properties individually, like `sprite.collider[0].friction = 2`, in addition to setting them on the sprite, like `sprite.friction = 5`, which edits all the sprite's colliders at once.
 
-`Sprite.withSensor()` is a new static method for creating a sprite with an overlap sensor, instead of a collider. This way you don't have to create a sprite, delete its collider, and then add a sensor.
+`Sprite.withSensor()` is a new static method for creating a sprite with an overlap sensor, instead of a collider. This way you don't have to create a sprite, delete its default collider, and then add a sensor.
 
 `sprite.surfaceSpeed` is the speed at which the surface of a sprite moves, affecting any other sprites that are in contact with it (like a conveyor belt).
 
@@ -66,7 +68,7 @@ New physics collider and overlap sensor shapes: rounded rectangles, capsules, an
 
 `sprite.pos`/`sprite.position`, `sprite.vel`/`sprite.velocity`, and other 2D-vector props can now be set using an array with two elements `[x, y]` (preferred), in addition to an object with `x` and `y` properties.
 
-`group.visualOnly` can be set to true to prevent new group sprites from having a physics body (no collider or sensors). Sprites without physics must have an image or animation to be displayed. Only sprites created after setting this flag will be affected, it's not a trait propagated to existing sprites.
+`group.visualOnly` can be set to true to prevent new group sprites from having a physics body: no collider or sensors. Sprites without physics must have an image or animation to be displayed. Only sprites created after setting this flag will be affected, it's not a trait propagated to existing sprites.
 
 `sprite.centerOfMass` changes the center of mass, which is also the point the sprite rotates around.
 
@@ -75,8 +77,6 @@ New physics collider and overlap sensor shapes: rounded rectangles, capsules, an
 `addAni(spriteSheetUrl: string, frames: number, frameSize?: string)` provides a simpler way to add a sprite sheet animation to a Sprite or Group. If the image solely consists of one row of frames, as is common, the size of the frames will be calculated based on the frame count. For single animation sprite sheets with multiple rows, frame size can be specified as a string like this: "16x16".
 
 `mouse.scrollDelta` is a vector that provides the amount scrolled since the last frame, useful for zooming and scrolling interactions without having to define the `mouseWheel` function.
-
-`q5play.background` can be set to a color (or "transparent"), which enables simple file-level sketches to run without user defined `update()` and `draw()` functions. You could say, "Look ma, no function declarations!". Great for beginners and making super short examples.
 
 ## Changes
 
@@ -118,9 +118,22 @@ New physics collider and overlap sensor shapes: rounded rectangles, capsules, an
 
 `sprite.remove()` replaced with explicit `sprite.delete()`, to avoid confusion between removing a sprite from a group vs deleting a sprite or a group entirely. Similarly named functions were also changed. `group.remove(sprite)` is a convenience wrapper for `group.splice(sprite, 1)` and `group.delete()` deletes the entire group and all its sprites.
 
-`sprite.move`, `sprite.moveTo`, `sprite.rotate`, and `sprite.rotateTo` functions have been removed. They might be implemented differently to be more robust in regards to physics or remain absent in favor of alternative methods.
+Chains can't be created using an array of distance vectors anymore, this Sprite constructor input arg format is now used for arrays of relative vertices. Use line + angles method instead, which makes it easy to make stuff like roads.
 
-## Planned Features
+`sprite.mouse` removed, use `world.getSpritesAt(x, y)` instead.
+
+`sprite.move`, `sprite.moveTo`, `sprite.rotate`, and `sprite.rotateTo` functions have been removed in favor of encouraging the use of alternative methods that respect physics.
+
+## TODO (Not Implemented Yet)
+
+- `world.getSpritesAt`
+- WheelJoint
+- HingeJoint
+- SliderJoint
+- better culling
+- skip drawing sprites offscreen
+
+## Planned
 
 `sprite.draggable` property will allow users to click and drag sprites with the mouse. It'll use a `GrabberJoint` behind the scenes for robust physics interaction.
 
