@@ -22,7 +22,7 @@ More sprites can equal more fun! So I'm excited to see you all explore the new p
 
 q5play will feel very familiar to p5play users, it represents a natural evolution of the API, not a radical overhaul. 🌳
 
-p5play v3 was released just a few years ago, and it's actively enjoyed by ~70,000 students, but its dependencies are over a decade old and becoming outdated. That's why q5play takes advantage of the latest web technologies, in anticipation of its use in the decade to come. 🔮
+p5play v3 was released just a few years ago, and it's actively enjoyed by ~50,000 users, but its dependencies are over a decade old and becoming outdated. That's why q5play takes advantage of the latest web technologies, in anticipation of its use in the decade to come. 🔮
 
 q5play is different from p5play in five important ways:
 
@@ -34,9 +34,9 @@ q5play is different from p5play in five important ways:
 
 Ah! Too many changes? 😬 Fear not, I can explain!
 
-As the name change implies, q5play is built to work with [q5.js](https://q5js.org) for graphics, a modern alternative to p5.js that's optimized for interactive art. q5's WebGPU renderer is so efficient, it can draw up to 32x more shapes per frame than p5.
+As the name change implies, q5play is built to work with [q5.js](https://q5js.org) for graphics, a modern alternative to p5.js that's optimized for interactive art. q5's WebGPU renderer is so efficient, it can draw up to 100x more shapes and text per frame than p5.
 
-Box2D v3 is a massive upgrade over v2, representing 17 years of advancements in physics simulation. It offers better performance, stability, and features. box2d3-wasm is a direct port from C to WebAssembly that can handle ~10x more physics bodies. That means thousands of sprites onscreen at 60fps compared to a few hundred.
+Box2D v3 is a massive upgrade over v2, representing 17 years of advancements in physics simulation. It offers better performance, stability, and features. box2d3-wasm is a direct port from C to WebAssembly that can handle ~10x more physics bodies. On good hardware, that means thousands of sprites onscreen at 60fps compared to a few hundred.
 
 Writing sketches in ES modules requires a shift away from the traditional p5.js structure. Although this structure provided a clear separation of concerns, it also caused confusion. Students would often forget they couldn't use p5 functions on the file level, but tediously needed to declare variables there.
 
@@ -56,7 +56,7 @@ New physics collider and overlap sensor shapes: rounded rectangles, capsules, an
 
 `world.explodeAt()` applies an explosion at a given point in the physics simulation.
 
-Simple file-level sketches can run without user defined `update()` and `draw()` functions, only if they don't load anything. You can say, "Look ma, no function declarations!". It's great for making smaller examples.
+Simple file-level sketches can run without user defined `update()` and `draw()` functions, only if they don't load anything. You can say, "Look ma, no function declarations!". It's great for making simple, small examples.
 
 `sprite.colliders` and `sprite.sensors` are arrays that store the colliders and overlap sensors associated with a sprite. You can edit their properties individually, like `sprite.collider[0].friction = 2`, in addition to setting them on the sprite, like `sprite.friction = 5`, which edits all the sprite's colliders at once.
 
@@ -120,22 +120,33 @@ Simple file-level sketches can run without user defined `update()` and `draw()` 
 
 Chains can't be created using an array of distance vectors anymore, this Sprite constructor input arg format is now used for arrays of relative vertices. Use line + angles method instead, which makes it easy to make stuff like roads.
 
-`sprite.mouse` removed, use `world.getSpritesAt(x, y)` instead.
-
 `sprite.move`, `sprite.moveTo`, `sprite.rotate`, and `sprite.rotateTo` functions have been removed in favor of encouraging the use of alternative methods that respect physics.
+
+## Box2D v3 Changes
+
+You can make physically robust, very long chains of sprites connected by joints, to emulate wood plank rope bridges and swinging vines. This was impossible in v2.
+
+`GlueJoint` (which uses Box2D's `WeldJoint`) is more brittle than it was in v2. Apply too much force and the joint will be removed, this is done too avoid the crazy behavior of these joints when they react to too much stress. To create unbreakable bonds between shapes, it's best to use `sprite.addCollider()` to create a single physics body with multiple shapes instead of multiple sprites connected by glue joints.
 
 ## TODO (Not Implemented Yet)
 
 - `world.getSpritesAt`
-- WheelJoint
-- HingeJoint
-- SliderJoint
-- better culling
+- `world.rayCast`
+- `WheelJoint`
+- `HingeJoint`
+- `SliderJoint`
+- texture atlases
+- wind force
+- improve culling
 - skip drawing sprites offscreen
 
 ## Planned
 
+`sprite.mouse` removed, users will be able to use `world.getSpritesAt(x, y)` instead.
+
 `sprite.draggable` property will allow users to click and drag sprites with the mouse. It'll use a `GrabberJoint` behind the scenes for robust physics interaction.
+
+`sprite.overlaps(other)` could only create default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This would be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
 
 ## Ideas
 
@@ -145,10 +156,10 @@ Chains can't be created using an array of distance vectors anymore, this Sprite 
 
 `visuals.addTiles(...)` could be a new static method that creates a collection of `Visual` instances based on a 2D array of tile indices.
 
-`sprite.overlaps(other)` could only creates default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This would be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
-
 ## Performance Testing
 
-For best results, use a Chromium based browser such as Google Chrome. Safari and Firefox perform significantly worse.
+For best results, use a Chromium based browser such as Google Chrome or Edge.
+
+Safari and Firefox perform significantly worse.
 
 On my MacBook Air 2020 (Apple M1), q5play can handle up to 5,000 physics-enabled sprites or 20,000 visual-only sprites at 60fps.
