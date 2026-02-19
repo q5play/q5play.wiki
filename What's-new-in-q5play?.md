@@ -118,7 +118,7 @@ Simple file-level sketches can run without user defined `update()` and `draw()` 
 
 `sprite.remove()` replaced with explicit `sprite.delete()`, to avoid confusion between removing a sprite from a group vs deleting a sprite or a group entirely. Similarly named functions were also changed. `group.remove(sprite)` is a convenience wrapper for `group.splice(sprite, 1)` and `group.delete()` deletes the entire group and all its sprites.
 
-Chains can't be created using an array of distance vectors anymore, this Sprite constructor input arg format is now used for arrays of relative vertices. Use line + angles method instead, which makes it easy to make stuff like roads.
+Chains can't be created using an array of arrays of [distance, angle] anymore, this Sprite constructor input arg format is now used for arrays of relative vertices. Make an array of objects with `distance` and `angle` properties instead.
 
 `sprite.move`, `sprite.moveTo`, `sprite.rotate`, and `sprite.rotateTo` functions have been removed in favor of encouraging the use of alternative methods that respect physics.
 
@@ -128,16 +128,18 @@ You can make physically robust, very long chains of sprites connected by joints,
 
 `GlueJoint` (which uses Box2D's `WeldJoint`) is more brittle than it was in v2. Apply too much force and the joint will be removed, this is done too avoid the crazy behavior of these joints when they react to too much stress. To create unbreakable bonds between shapes, it's best to use `sprite.addCollider()` to create a single physics body with multiple shapes instead of multiple sprites connected by glue joints.
 
-## TODO (Not Implemented Yet)
+## TODO
+
+The following features are currently in development and are not ready for beta phase testing:
 
 - `world.getSpritesAt`
 - `world.rayCast`
 - `WheelJoint`
 - `HingeJoint`
 - `SliderJoint`
-- texture atlases
-- wind force
-- improve culling
+- `parseTextureAtlas`
+- `sprite.applyWindForce`
+- `group.cull`
 - skip drawing sprites offscreen
 
 ## Planned
