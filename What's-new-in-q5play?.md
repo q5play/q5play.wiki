@@ -1,6 +1,6 @@
 q5play is the official sequel to [p5play](https://p5play.org)! 🥳
 
-Check out the alpha version [demos](https://openprocessing.org/curation/89325) to see it in action. 🤩
+Check out the alpha version [demos](https://codevre.com/profile?uid=bTC7gjpSpkTgfyD7VRiZdh3iJFw2) to see it in action. 🤩
 
 But q5play isn't ready for public use yet, it's in an experimental, early phase of development. Stay tuned for the public beta! 😯
 
@@ -46,6 +46,7 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 ## Progress Reports
 
+- [February 2026](https://q5js.substack.com/p/q5play-public-beta)
 - [November 2025](https://q5js.substack.com/p/q5play-progress-report-november-2025)
 - [October 2025](https://q5js.substack.com/p/q5play-progress-report)
 - [January 2025](https://q5js.substack.com/p/my-plans-for-q5play)
@@ -73,6 +74,8 @@ Simple file-level sketches can run without user defined `update()` and `draw()` 
 `sprite.centerOfMass` changes the center of mass, which is also the point the sprite rotates around.
 
 `sprite.fixedCenterOfMass` setting added, which is true by default. It prevents the center of mass from being recalculated (moved) when adding or removing colliders or sensors. Set it to false to allow dynamic center of mass recalculation.
+
+`sprite.offset` removed for better performance and to avoid confusion with the `offset` property of animations/images. Instead you can change `sprite.centerOfMass` or remove the default collider and use `sprite.addCollider()` with the desired offset.
 
 `addAni(spriteSheetUrl: string, frames: number, frameSize?: string)` provides a simpler way to add a sprite sheet animation to a Sprite or Group. If the image solely consists of one row of frames, as is common, the size of the frames will be calculated based on the frame count. For single animation sprite sheets with multiple rows, frame size can be specified as a string like this: "16x16".
 
@@ -133,14 +136,12 @@ You can make physically robust, very long chains of sprites connected by joints,
 The following features are currently in development and are not ready for beta phase testing:
 
 - `world.getSpritesAt`
+- `parseTextureAtlas`
 - `world.rayCast`
+- `sprite.applyWindForce`
 - `WheelJoint`
 - `HingeJoint`
 - `SliderJoint`
-- `parseTextureAtlas`
-- `sprite.applyWindForce`
-- `group.cull`
-- skip drawing sprites offscreen
 
 ## Planned
 
@@ -149,14 +150,6 @@ The following features are currently in development and are not ready for beta p
 `sprite.draggable` property will allow users to click and drag sprites with the mouse. It'll use a `GrabberJoint` behind the scenes for robust physics interaction.
 
 `sprite.overlaps(other)` could only create default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This would be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
-
-## Ideas
-
-`Visual` class could be a simple class for displaying images and animations without individual transforms, like scaling and rotation, which is the bottleneck for Sprite drawing performance. It could be used for backgrounds, tile maps, and parallax layers that don't require physics interaction.
-
-`Visuals` class could be a collection of `Visual` instances.
-
-`visuals.addTiles(...)` could be a new static method that creates a collection of `Visual` instances based on a 2D array of tile indices.
 
 ## Performance Testing
 
