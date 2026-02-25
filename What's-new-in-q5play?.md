@@ -1,6 +1,6 @@
 q5play is the official sequel to [p5play](https://p5play.org)! 🥳
 
-Check out the alpha version [demos](https://codevre.com/profile?uid=bTC7gjpSpkTgfyD7VRiZdh3iJFw2) to see it in action. 🤩
+Check out these [demos](https://codevre.com/profile?uid=bTC7gjpSpkTgfyD7VRiZdh3iJFw2) to see it in action. 🤩
 
 But q5play isn't ready for public use yet, it's in an experimental, early phase of development. Stay tuned for the public beta! 😯
 
