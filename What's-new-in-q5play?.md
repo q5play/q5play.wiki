@@ -2,7 +2,7 @@ q5play is the official sequel to [p5play](https://p5play.org)! 🥳
 
 Check out these [demos](https://codevre.com/profile?uid=bTC7gjpSpkTgfyD7VRiZdh3iJFw2) to see it in action. 🤩
 
-q5play is currently in the public beta phase of development.  😯
+q5play is currently in the public beta phase of development. 😯
 
 ## Design Goals
 
@@ -121,7 +121,11 @@ Simple file-level sketches can run without user defined `update()` and `draw()` 
 
 `sprite.remove()` replaced with explicit `sprite.delete()`, to avoid confusion between removing a sprite from a group vs deleting a sprite or a group entirely. Similarly named functions were also changed. `group.remove(sprite)` is a convenience wrapper for `group.splice(sprite, 1)` and `group.delete()` deletes the entire group and all its sprites.
 
-Chains can't be created using an array of arrays of [distance, angle] anymore, this Sprite constructor input arg format is now used for arrays of relative vertices. Make an array of objects with `distance` and `angle` properties instead.
+Chains can't be created using an array of arrays of [distance, angle] anymore, this Sprite constructor input arg format is now used for arrays of relative vertices. On a lengths and angles array set `absoluteAngles` to true and the angles will be treated as absolute instead of relative to the previous vertex.
+
+`sprite.mouse` removed, use `world.getSpritesAt(mouse)` instead or `mouse.hoveringOn(sprite)` to check if the mouse is hovering over a sprite.
+
+`sprite.grabbable = true` provides an easy way for users to click and drag sprites with pointers. It uses a `GrabberJoint` behind the scenes for robust physics interaction.
 
 `sprite.move`, `sprite.moveTo`, `sprite.rotate`, and `sprite.rotateTo` functions have been removed in favor of encouraging the use of alternative methods that respect physics.
 
@@ -135,7 +139,6 @@ You can make physically robust, very long chains of sprites connected by joints,
 
 The following features are currently in development and are not ready for beta phase testing:
 
-- `world.getSpritesAt`
 - `parseTextureAtlas`
 - `world.rayCast`
 - `sprite.applyWindForce`
@@ -144,10 +147,6 @@ The following features are currently in development and are not ready for beta p
 - `SliderJoint`
 
 ## Planned
-
-`sprite.mouse` removed, users will be able to use `world.getSpritesAt(x, y)` instead.
-
-`sprite.draggable` property will allow users to click and drag sprites with the mouse. It'll use a `GrabberJoint` behind the scenes for robust physics interaction.
 
 `sprite.overlaps(other)` could only create default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This would be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
 
