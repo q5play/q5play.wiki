@@ -46,6 +46,7 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 ## Progress Reports
 
+- [March 2026](https://open.substack.com/pub/q5js/p/whats-new-in-q5play)
 - [February 2026](https://q5js.substack.com/p/q5play-public-beta)
 - [November 2025](https://q5js.substack.com/p/q5play-progress-report-november-2025)
 - [October 2025](https://q5js.substack.com/p/q5play-progress-report)
