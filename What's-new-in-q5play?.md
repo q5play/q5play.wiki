@@ -53,9 +53,9 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 ## New Features
 
-New physics collider and overlap sensor shapes: rounded rectangles, capsules, and more.
+New physics collider and overlap sensor shapes: rounded rectangles, capsules, rounded polygons, and capsule chains.
 
-`world.explodeAt()` applies an explosion at a given point in the physics simulation.
+`world.explodeAt()` applies an explosion at a given point.
 
 Simple file-level sketches can run without user defined `update()` and `draw()` functions, only if they don't load anything. You can say, "Look ma, no function declarations!". It's great for making simple, small examples.
 
@@ -81,9 +81,11 @@ Simple file-level sketches can run without user defined `update()` and `draw()` 
 
 `mouse.scrollDelta` is a vector that provides the amount scrolled since the last frame, useful for zooming and scrolling interactions without having to define the `mouseWheel` function.
 
+`GrabberJoint` constructor accepts a pointer object (like `pointer` or `mouse`) as an optional first input parameter. This will automatically set the joint's offsetB based on the distance between the pointer and the grabbed sprite at the moment of grabbing, enabling more natural dragging interactions without needing to manually set the offset.
+
 ## Changes
 
-`new Canvas()` removed, use `await createCanvas()` instead. "await" rhymes with "create", making it easy to remember!
+Use `await Canvas()` to start a sketch instead of `createCanvas()`. "await" rhymes with "create", making it easy to remember!
 
 `update()` is a user defined function (like `draw()`) that q5play runs before updating the physics simulation. This is useful for handling user input, since doing so in `draw()` would lead to one frame of input lag.
 
