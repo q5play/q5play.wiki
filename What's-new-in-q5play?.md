@@ -80,6 +80,10 @@ Simple file-level sketches can run without user defined `update()` and `draw()` 
 
 `addAni(spriteSheetUrl: string, frames: number, frameSize?: string)` provides a simpler way to add a sprite sheet animation to a Sprite or Group. If the image solely consists of one row of frames, as is common, the size of the frames will be calculated based on the frame count. For single animation sprite sheets with multiple rows, frame size can be specified as a string like this: "16x16".
 
+`addAnis(spriteSheetUrl?: string, frameSize?: string, atlases: object)` provides a way to add multiple animations from a single sprite sheet.
+
+`group.anis` enables animations added to a group to inherit animation state and display properties. It's been revamped to work with group hierarchies.
+
 `mouse.scrollDelta` is a vector that provides the amount scrolled since the last frame, useful for zooming and scrolling interactions without having to define the `mouseWheel` function.
 
 `GrabberJoint` constructor accepts a pointer object (like `pointer` or `mouse`) as an optional first input parameter. This will automatically set the joint's offsetB based on the distance between the pointer and the grabbed sprite at the moment of grabbing, enabling more natural dragging interactions without needing to manually set the offset.
@@ -140,9 +144,8 @@ You can make physically robust, very long chains of sprites connected by joints,
 
 ## TODO
 
-The following features are currently in development and are not ready for beta phase testing:
+The following features are currently in development:
 
-- `parseTextureAtlas`
 - `world.rayCast`
 - `sprite.applyWindForce`
 - `WheelJoint`
