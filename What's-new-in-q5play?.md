@@ -162,4 +162,6 @@ For best results, use a Chromium based browser such as Google Chrome or Edge.
 
 Safari and Firefox perform significantly worse.
 
-On my MacBook Air 2020 (Apple M1), q5play can handle up to 5,000 physics-enabled sprites or 20,000 visual-only sprites at 60fps.
+With a MacBook Air 2020 (Apple M1), q5play can handle up to 5,000 physics-enabled sprites, 20,000 visual-only sprites, or 100,000 visual particles at 60fps.
+
+With a MacBook Air 2025 (Apple M4), q5play can handle up to 8,000 physics-enabled sprites, 30,000 visual-only sprites, or 200,000 visual particles at 60fps.
