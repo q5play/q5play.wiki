@@ -84,6 +84,10 @@ Simple file-level sketches can run without user defined `update()` and `draw()` 
 
 `group.anis` enables animations added to a group to inherit animation state and display properties. It's been revamped to work with group hierarchies.
 
+`Visual` objects are a high performance way to display images and animations with respect to the camera but without costly transforms, like scaling and rotation, which is the bottleneck for Sprite drawing performance. It can be used for particle systems, backgrounds, tile maps, and parallax layers that don't require physics interaction. They have `x`, `y`, `vx` (velocity x), and `vy` (velocity y) properties. They also have a `life` property that can be used to determine when to stop showing the visual.
+
+`Visuals` class is an array of `Visual` instances. Visuals are not drawn automatically by q5play, so you must use `visuals.draw()` to draw them. They also have a `cull` method that can be used to avoid drawing visuals that are outside of the camera view. Visuals do not get deleted from the array when they are culled or when their life runs out, they are simply not drawn. This allows for efficient reuse of `Visual` instances and avoids array splicing operations.
+
 `mouse.scrollDelta` is a vector that provides the amount scrolled since the last frame, useful for zooming and scrolling interactions without having to define the `mouseWheel` function.
 
 `GrabberJoint` constructor accepts a pointer object (like `pointer` or `mouse`) as an optional first input parameter. This will automatically set the joint's offsetB based on the distance between the pointer and the grabbed sprite at the moment of grabbing, enabling more natural dragging interactions without needing to manually set the offset.
