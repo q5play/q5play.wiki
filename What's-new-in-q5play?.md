@@ -2,8 +2,6 @@ q5play is the official sequel to [p5play](https://p5play.org)! 🥳
 
 Check out these [demos](https://codevre.com/profile?uid=bTC7gjpSpkTgfyD7VRiZdh3iJFw2) to see it in action. 🤩
 
-q5play is currently in the public beta phase of development. 😯
-
 ## Design Goals
 
 q5play is designed to be...
@@ -34,7 +32,7 @@ q5play is different from p5play in five important ways:
 
 Ah! Too many changes? 😬 Fear not, I can explain!
 
-As the name change implies, q5play is built to work with [q5.js](https://q5js.org) for graphics, a modern alternative to p5.js that's optimized for interactive art. q5's WebGPU renderer is so efficient, it can draw up to 100x more shapes and text per frame than p5.
+As the name change implies, q5play is built to work with [q5.js](https://q5js.org) for graphics, a modern alternative to p5.js that's optimized for interactive art. q5's WebGPU renderer is so efficient, it can draw, on average, 100x more shapes and text per frame than p5.
 
 Box2D v3 is a massive upgrade over v2, representing 17 years of advancements in physics simulation. It offers better performance, stability, and features. box2d3-wasm is a direct port from C to WebAssembly that can handle ~10x more physics bodies. On good hardware, that means thousands of sprites onscreen at 60fps compared to a few hundred.
 
@@ -84,9 +82,11 @@ Simple file-level sketches can run without user defined `update()` and `draw()` 
 
 `group.anis` enables animations added to a group to inherit animation state and display properties. It's been revamped to work with group hierarchies.
 
-`Visual` objects are a high performance way to display images and animations with respect to the camera but without costly transforms, like scaling and rotation, which is the bottleneck for Sprite drawing performance. It can be used for particle systems, backgrounds, tile maps, and parallax layers that don't require physics interaction. They have `x`, `y`, `vx` (velocity x), and `vy` (velocity y) properties. They also have a `life` property that can be used to determine when to stop showing the visual.
+`sprite.playAnis` is a new dedicated function for playing sequences of animations.
 
-`Visuals` class is an array of `Visual` instances. Visuals are not drawn automatically by q5play, so you must use `visuals.draw()` to draw them. They also have a `cull` method that can be used to avoid drawing visuals that are outside of the camera view. Visuals do not get deleted from the array when they are culled or when their life runs out, they are simply not drawn. This allows for efficient reuse of `Visual` instances and avoids array splicing operations.
+`Visual` objects display images and animations with respect to the camera but without costly transforms, like scaling and rotation, which is the bottleneck for Sprite drawing performance. It can be used for particle systems, backgrounds, tile maps, and parallax layers that don't require physics interaction. They have `x`, `y`, `vx` (velocity x), and `vy` (velocity y) properties. They also have a `life` property that can be used to determine when to stop showing the visual.
+
+`Visuals` class is an array of `Visual` instances. Visuals are not drawn automatically by q5play, so you must use `visuals.draw()` to draw them.
 
 `mouse.scrollDelta` is a vector that provides the amount scrolled since the last frame, useful for zooming and scrolling interactions without having to define the `mouseWheel` function.
 
@@ -151,14 +151,10 @@ You can make physically robust, very long chains of sprites connected by joints,
 The following features are currently in development:
 
 - `world.rayCast`
-- `sprite.applyWindForce`
+- `sprite.applyWind`
 - `WheelJoint`
 - `HingeJoint`
 - `SliderJoint`
-
-## Planned
-
-`sprite.overlaps(other)` could only create default sensors on the sprite (if it has none), but not the other sprite or group of sprites. This would be better for performance when checking overlaps against large groups of sprites that don't otherwise need sensors.
 
 ## Performance Testing
 
@@ -166,6 +162,6 @@ For best results, use a Chromium based browser such as Google Chrome or Edge.
 
 Safari and Firefox perform significantly worse.
 
-With a MacBook Air 2020 (Apple M1), q5play can handle up to 5,000 physics-enabled sprites, 20,000 visual-only sprites, or 100,000 visual particles at 60fps.
+With a MacBook Air 2020 (Apple M1), q5play can handle up to 5,000 physics-enabled sprites, 20,000 visual-only sprites, or 100,000 visual particles in 4K at 60fps.
 
-With a MacBook Air 2025 (Apple M4), q5play can handle up to 8,000 physics-enabled sprites, 30,000 visual-only sprites, or 200,000 visual particles at 60fps.
+With a MacBook Air 2025 (Apple M4), q5play can handle up to 8,000 physics-enabled sprites, 30,000 visual-only sprites, or 200,000 visual particles in 4K at 60fps.
