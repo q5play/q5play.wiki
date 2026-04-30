@@ -128,7 +128,7 @@ Use `await Canvas()` to start a sketch instead of `createCanvas()`. "await" rhym
 
 `GlueJoint` joints now have editable `offsetA` and `offsetB` vectors to set the local offsets of each sprite from the joint position.
 
-`sprite.tileSize` removed in favor of explicit controls for everything that went into that effect: `world.meterSize`, `q5play.snapToGrid`, and `q5play.gridSize`.
+`sprite.tileSize` removed. To change the world's meter size set `world.meterSize`.
 
 `sprite.remove()` replaced with explicit `sprite.delete()`, to avoid confusion between removing a sprite from a group vs deleting a sprite or a group entirely. Similarly named functions were also changed. `group.remove(sprite)` is a convenience wrapper for `group.splice(sprite, 1)` and `group.delete()` deletes the entire group and all its sprites.
 
