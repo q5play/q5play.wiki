@@ -42,13 +42,11 @@ q5 eliminates the need for `preload()` and `setup()` functions, enabling users t
 
 Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for those of us who've memorized the powers of two, but not for young students that don't even know about exponents yet. q5 WebGPU uses float color math (0-1) by default, which is easier to deal with. HDR colors also enable brighter and more vibrant visuals. Via some behind the scenes magic, `color` still accepts hex color strings (like "#fff"). Also, `colorMode(RGB, 255)` can be used to switch back to integer color values if desired.
 
-## Progress Reports
+## Progress
 
-- [March 2026](https://open.substack.com/pub/q5js/p/whats-new-in-q5play)
-- [February 2026](https://q5js.substack.com/p/q5play-public-beta)
-- [November 2025](https://q5js.substack.com/p/q5play-progress-report-november-2025)
-- [October 2025](https://q5js.substack.com/p/q5play-progress-report)
-- [January 2025](https://q5js.substack.com/p/my-plans-for-q5play)
+- [Python support](https://q5js.substack.com/p/learn-q5play-in-python)
+- [v4.0 released!](https://q5js.substack.com/p/q5play-v40-released)
+- [Showcase of v4 Features](https://open.substack.com/pub/q5js/p/whats-new-in-q5play)
 
 ## New Features
 
@@ -134,7 +132,7 @@ Use `await Canvas()` to start a sketch instead of `createCanvas()`. "await" rhym
 
 Chains can't be created using an array of arrays of [distance, angle] anymore, this Sprite constructor input arg format is now used for arrays of relative vertices. On a lengths and angles array set `absoluteAngles` to true and the angles will be treated as absolute instead of relative to the previous vertex.
 
-`sprite.mouse` removed, use `world.getSpritesAt(mouse)` instead or `mouse.hoveringOn(sprite)` to check if the mouse is hovering over a sprite.
+`sprite.mouse` removed, use `pointer.overlapping(sprite)` or `world.getSpritesAt(mouse)` to check if the mouse is hovering over a sprite or sprites.
 
 `sprite.grabbable = true` provides an easy way for users to click and drag sprites with pointers. It uses a `GrabberJoint` behind the scenes for robust physics interaction.
 
