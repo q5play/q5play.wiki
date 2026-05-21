@@ -8,7 +8,7 @@ q5play is designed to be...
 
 - more beginner friendly 👋
 - more powerful and ~10x faster! ⚡️
-- a tool for teaching modern JavaScript 🧑‍🏫
+- a tool for teaching modern JS or Python 🧑‍🏫
 
 p5play was primarily made for high school students (ages 14-18). My aim is to expand that audience both ways, to better serve teachers and students at the college and middle school levels, as well as hobbyists and indie game devs.
 
@@ -44,6 +44,8 @@ Quick, what's 1/4th of 256 and subtract 1? sRGB color math might seem easy for t
 
 ## Progress
 
+- [q5play VSCode extension](https://q5js.substack.com/p/new-q5play-vscode-extension)
+- [q5play is more fun!](https://q5js.substack.com/p/q5play-is-more-fun)
 - [Python support](https://q5js.substack.com/p/learn-q5play-in-python)
 - [v4.0 released!](https://q5js.substack.com/p/q5play-v40-released)
 - [Showcase of v4 Features](https://open.substack.com/pub/q5js/p/whats-new-in-q5play)
@@ -54,7 +56,7 @@ New physics collider and overlap sensor shapes: rounded rectangles, capsules, ro
 
 `world.explodeAt()` applies an explosion at a given point.
 
-Simple file-level sketches can run without user defined `update()` and `draw()` functions, only if they don't load anything. You can say, "Look ma, no function declarations!". It's great for making simple, small examples.
+Simple file-level sketches can run without user defined `update()` and `draw()` functions, as long as you're not trying to load any images or data. You can say, "Look ma, no function declarations!". It's great for making simple, small examples.
 
 `sprite.colliders` and `sprite.sensors` are arrays that store the colliders and overlap sensors associated with a sprite. You can edit their properties individually, like `sprite.collider[0].friction = 2`, in addition to setting them on the sprite, like `sprite.friction = 5`, which edits all the sprite's colliders at once.
 
@@ -73,6 +75,8 @@ Simple file-level sketches can run without user defined `update()` and `draw()` 
 `sprite.fixedCenterOfMass` setting added, which is true by default. It prevents the center of mass from being recalculated (moved) when adding or removing colliders or sensors. Set it to false to allow dynamic center of mass recalculation.
 
 `sprite.offset` removed for better performance and to avoid confusion with the `offset` property of animations/images. Instead you can change `sprite.centerOfMass` or remove the default collider and use `sprite.addCollider()` with the desired offset.
+
+`sprite.transformTowards(position, rotation, tracking)` is a new function that utilizes Box2D's `b2Body_SetTargetTransform`.
 
 `addAni(spriteSheetUrl: string, frames: number, frameSize?: string)` provides a simpler way to add a sprite sheet animation to a Sprite or Group. If the image solely consists of one row of frames, as is common, the size of the frames will be calculated based on the frame count. For single animation sprite sheets with multiple rows, frame size can be specified as a string like this: "16x16".
 
@@ -110,7 +114,7 @@ Use `await Canvas()` to start a sketch instead of `createCanvas()`. "await" rhym
 
 `ani.draw` removed. Use the `animation` function for standalone playback instead.
 
-`ani.rotation` removed. Either set `sprite.rotation` to rotate a sprite with an animation or define `sprite.draw` to customize how an animation is drawn.
+`ani.rotation` removed. Either set `sprite.rotation` to rotate a sprite with an animation or define `sprite.draw` to customize how an animation is drawn (use q5's `rotate`).
 
 `ani.offset` and `ani.scale` will only be applied if the ani is displayed by a `Sprite`. The `animation` function for displaying `Ani` objects, does not apply any transformations, making it more like the `image` function.
 
@@ -136,23 +140,11 @@ Chains can't be created using an array of arrays of [distance, angle] anymore, t
 
 `sprite.grabbable = true` provides an easy way for users to click and drag sprites with pointers. It uses a `GrabberJoint` behind the scenes for robust physics interaction.
 
-`sprite.move`, `sprite.moveTo`, `sprite.rotate`, and `sprite.rotateTo` functions have been removed in favor of encouraging the use of alternative methods that respect physics.
-
 ## Box2D v3 Changes
 
 You can make physically robust, very long chains of sprites connected by joints, to emulate wood plank rope bridges and swinging vines. This was impossible in v2.
 
 `GlueJoint` (which uses Box2D's `WeldJoint`) is more brittle than it was in v2. Apply too much force and the joint will be removed, this is done too avoid the crazy behavior of these joints when they react to too much stress. To create unbreakable bonds between shapes, it's best to use `sprite.addCollider()` to create a single physics body with multiple shapes instead of multiple sprites connected by glue joints.
-
-## TODO
-
-The following features are currently in development:
-
-- `world.rayCast`
-- `sprite.applyWind`
-- `WheelJoint`
-- `HingeJoint`
-- `SliderJoint`
 
 ## Performance Testing
 
