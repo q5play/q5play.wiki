@@ -3,7 +3,7 @@
 I highly recommend using the [q5 Web Editor](https://codevre.com/q5-editor?template=q5play), which lets you create and share your q5play projects online!
 
 - easy to use minimalist interface
-- inline documentation for q5 WebGPU and q5play
+- inline documentation for q5play
 - advanced auto-complete
 - virtual file system with folders
 - top-notch JavaScript module support
