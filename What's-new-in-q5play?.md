@@ -38,6 +38,12 @@ Box2D v3 is a massive upgrade over v2, representing 17 years of advancements in 
 
 Writing sketches in ES modules requires a shift away from the traditional p5.js structure. Although this structure provided a clear separation of concerns, it also caused confusion. Students would often forget they couldn't use p5 functions on the file level, but tediously needed to declare variables there.
 
+```js
+await Canvas();
+
+let player = new Sprite();
+```
+
 q5 eliminates the need for `preload()` and `setup()` functions, enabling users to declare and define variables on the file level. Simply run `await Canvas()` at the top of a sketch to start using q5play. By default, q5 will still preload assets in parallel, ensuring they're loaded before the draw loop starts. Preload is dead, long live preloading!
 
 q5 WebGPU uses the range 0-1 for color components by default, which is easier to deal with than the old 0-255 range. HDR colors also enable brighter and more vibrant visuals. Via some behind the scenes magic, `color` still accepts hex color strings (like "#fff"). Also, `colorMode(RGB, 255)` can be used to switch back to integer color values if desired.
