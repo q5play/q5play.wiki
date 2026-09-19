@@ -34,7 +34,7 @@ Ah! Too many changes? 😬 Fear not, I can explain!
 
 As the name change implies, q5play is built to work with [q5.js](https://q5js.org) for graphics, a modern alternative to p5.js that's optimized for interactive art. q5's WebGPU renderer is so efficient, it can draw, on average, 100x more shapes and text per frame than p5.
 
-Box2D v3 is a massive upgrade over v2, representing 17 years of advancements in physics simulation. It offers better performance, stability, and features. box2d3-wasm is a direct port from C to WebAssembly that can handle ~10x more physics bodies. On good hardware, that means thousands of sprites onscreen at 60fps compared to a few hundred.
+Box2D v3 is a massive upgrade over v2, representing 17 years of advancements in physics simulation. It offers better performance, stability, and features. box2d3-wasm is a direct port from C to WebAssembly that can handle ~10x more physics bodies than planck.js. On decent hardware, that means thousands of sprites onscreen at 60fps compared to a few hundred.
 
 Writing sketches in ES modules requires a shift away from the traditional p5.js structure. Although this structure provided a clear separation of concerns, it also caused confusion. Students would often forget they couldn't use p5 functions on the file level, but tediously needed to declare variables there.
 
@@ -74,7 +74,7 @@ Simple file-level sketches can run without user defined `update()` and `draw()` 
 
 `sprite.pos`/`sprite.position`, `sprite.vel`/`sprite.velocity`, and other 2D-vector props can now be set using an array with two elements `[x, y]` (preferred), in addition to an object with `x` and `y` properties.
 
-`group.visualOnly` can be set to true to prevent new group sprites from having a physics body: no collider or sensors. Sprites without physics must have an image or animation to be displayed. Only sprites created after setting this flag will be affected, it's not a trait propagated to existing sprites.
+`group.physics = null` prevents new group sprites from having a physics body, meaning it can't have colliders or sensors. Sprites without physics must have an image or animation to be displayed. Only sprites created after setting this flag will be affected, it's not a trait propagated to existing sprites.
 
 `sprite.centerOfMass` changes the center of mass, which is also the point the sprite rotates around.
 
@@ -112,7 +112,7 @@ Use `await Canvas()` to start a sketch instead of `createCanvas()`. "await" rhym
 
 `sprite.collider` replaced by `sprite.physics`/`sprite.physicsType`, which is a more accurate name because this setting affects sprite's entire physics body, not just its collider. Valid values are: "dynamic", "static", and "kinematic". The default is "dynamic".
 
-`sprite.physics` can't be set to "none", in favor of more granular control. To temporarily disable physics for a sprite, set `sprite.physicsEnabled = false`. To temporarily disable collisions with all sprites run `sprite.passes(allSprites)`. If you want to delete a sprite's collider(s) run `sprite.deleteColliders()`. If you want to create a sprite that will never have a physics body, set `group.visualOnly = true` before creating the sprite.
+`sprite.physics` can't be set to "none", in favor of more granular control. To temporarily disable physics for a sprite, set `sprite.physicsEnabled = false`. To temporarily disable collisions with all sprites run `sprite.passes(allSprites)`. If you want to delete a sprite's collider(s) run `sprite.deleteColliders()`. If you want to create a sprite that will never have a physics body, set `group.physics = null` before creating the sprite.
 
 `sprite.pos`/`sprite.position` and joint offsets are not q5.Vector instances, only `sprite.vel`/`sprite.velocity` is.
 
